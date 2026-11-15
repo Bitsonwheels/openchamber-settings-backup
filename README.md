@@ -112,3 +112,7 @@ The folder is an ordinary guest package. To leave this repository:
 2. Replace `"@openchamber/sdk": "workspace:*"` with the published version.
 3. Replace `tools/build-panel.mjs` with the SDK's `openchamber-guest-bundle` script, or keep the alias plugin.
 4. Commit `panel/main.js` so the folder installs without a build step.
+
+## License
+
+[MIT](LICENSE) © 2026 Bitsonwheels
