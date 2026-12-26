@@ -4,8 +4,7 @@ An extension that writes the settings this OpenChamber instance keeps on disk in
 
 Everything happens on the instance the browser is connected to: two declared files are read, one file in your home folder is written, and nothing is sent anywhere.
 
-![Bildschirmfoto 2026-11-11 um 01.29.17](imgs/Bildschirmfoto%202026-11-11%20um%2001.29.17.png)
-
+![Settings Backup export panel](imgs/export-panel-0.1.12.png)
 
 ## What it touches
 
@@ -98,11 +97,11 @@ From the repository root:
 
 ```bash
 node packages/sdk/examples/settings-backup/tools/generate-keys.mjs   # after settings-registry:generate
-bun packages/sdk/examples/settings-backup/tools/build-panel.mjs      # panel/main.ts -> panel/main.js
+bun packages/sdk/scripts/bundle-guest.ts packages/sdk/examples/settings-backup/panel/main.ts packages/sdk/examples/settings-backup/panel/main.js
 node --test packages/sdk/examples/settings-backup/panel/backup.test.ts
 ```
 
-`generate-keys.mjs` copies the key list and scopes from `packages/web/server/lib/opencode/settings-registry.json` into `panel/registryKeys.ts`. A key that is missing there still moves through a backup; it is shown as `unknown`.
+`generate-keys.mjs` copies the key list and scopes from the generated registry (`packages/web/server/lib/settings/settings-registry.json`; the older `packages/web/server/lib/opencode/` location works as a fallback) into `panel/registryKeys.ts`. A key that is missing there still moves through a backup; it is shown as `unknown`.
 
 ### Publishing it on its own
 
@@ -110,7 +109,7 @@ The folder is an ordinary guest package. To leave this repository:
 
 1. Copy `shared.ts` into the package and change the import in `panel/main.ts` from `../../shared.ts` to `./shared.ts`.
 2. Replace `"@openchamber/sdk": "workspace:*"` with the published version.
-3. Replace `tools/build-panel.mjs` with the SDK's `openchamber-guest-bundle` script, or keep the alias plugin.
+3. Remove leftover build helpers of your own and bundle with the SDK's `openchamber-guest-bundle` script (the command above); it is what the repo's bundle check reproduces.
 4. Commit `panel/main.js` so the folder installs without a build step.
 
 ## License

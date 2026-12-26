@@ -3,6 +3,33 @@
 All notable changes to the Settings Backup extension are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.1.12] - 2026-12-24
+### Changed
+- Settings registry refreshed against upstream OpenChamber (`main`, commit
+  `87a3e6b534`): 357 known keys, up from 251. 106 net new keys are now placed
+  with the correct scope (e.g. new agent tools, desktop update channel and
+  window transparency, chats default model/agent, session cost thresholds),
+  6 keys removed upstream are no longer listed
+  (`agentToolsCodeMode`, `messageSearchReasoningEnabled`, `persistChatDraft`,
+  `savePastedImagesAsFiles`, `sidebarWorktreeSortOrder`,
+  `streamingAutoFollowEnabled`). Keys unknown to the registry keep moving
+  through backups as "unknown", so backups made before this change still
+  restore fully.
+- `tools/generate-keys.mjs` prefers the registry's new upstream home
+  (`web/server/lib/settings/`) with a fallback to the old path and accepts an
+  explicit registry path argument.
+- Note: labels for new keys fall back to the humanized key name until the
+  bundled i18n dictionaries are refreshed with a monorepo update.
+
+### Fixed
+- `tools/generate-keys.mjs` now reports the exact path it could not find —
+  and marks it as the argument it came from — instead of listing its internal
+  candidate paths.
+- README: the panel build command pointed at a `tools/build-panel.mjs` that
+  does not exist; it now uses the SDK's `bundle-guest.ts`. The registry
+  sentence names the new upstream location (`web/server/lib/settings/`) with
+  the old path kept as a fallback.
+
 ## [0.1.11] - 2026-11-06
 
 ### Fixed
